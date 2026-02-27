@@ -1,0 +1,108 @@
+# -*- coding: utf-8 -*-
+"""
+Employee Salary Analysis - Engineering Consulting Company (Qatar 2026)
+Enhanced Version
+"""
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+import seaborn as sns
+
+# Set professional plot style
+sns.set_theme(style="whitegrid")
+
+# -----------------------------------------------
+# 1. Input Data (Current Employees)
+# -----------------------------------------------
+data = {
+    'Employee': ['Ahmed', 'Sara', 'Khalid', 'Mona', 'Faisal', 
+                 'Noura', 'Yousef', 'Layla', 'Hassan', 'Reem'],
+    'Job_Title': ['Civil Engineer', 'Architect', 'Financial Analyst', 'HR Specialist',
+                  'Mechanical Engineer', 'Digital Marketer', 'Project Manager', 
+                  'Web Developer', 'Maintenance Technician', 'Admin Assistant'],
+    'Experience_Years': [8, 5, 4, 7, 2, 3, 12, 3, 6, 4],
+    'Salary': [18000, 14500, 11000, 13000, 9000, 8500, 25000, 10000, 7500, 6000],
+    'Department': ['Engineering', 'Engineering', 'Finance', 'HR', 
+                   'Engineering', 'Marketing', 'Management', 
+                   'IT', 'Services', 'Management']
+}
+
+df = pd.DataFrame(data)
+
+# -----------------------------------------------
+# 2. Proposed Salary Analysis (New Hire)
+# -----------------------------------------------
+new_hire_role = "Data Analyst"
+proposed_salary = 12500
+budget_limit = 13000
+exp_level = 3
+market_avg = 11500  # Based on market data
+
+print("="*65)
+print(f" SALARY ANALYSIS REPORT FOR: {new_hire_role}")
+print("="*65)
+
+# A) Budget Check
+if proposed_salary <= budget_limit:
+    status = "✅ Within approved budget"
+else:
+    status = "❌ Exceeds approved budget"
+
+print(f"• Proposed Salary: {proposed_salary:,.0f} QAR")
+print(f"• Budget Status: {status} (Max limit: {budget_limit:,.0f})")
+
+# B) Internal Equity Check
+peers = df[df['Experience_Years'] == exp_level]
+print("\n--- Comparison with Current Employees (Same Experience Level): ---")
+if not peers.empty:
+    for _, row in peers.iterrows():
+        diff = proposed_salary - row['Salary']
+        percent = (diff / row['Salary']) * 100
+        print(f"• Employee {row['Employee']} ({row['Job_Title']}): Current salary {row['Salary']:,.0f} QAR")
+        print(f"  💡 Note: New salary is higher by {diff:,.0f} QAR ({percent:.1f}%)")
+else:
+    print("• No current employees with same experience level for comparison.")
+
+# C) Market Benchmarking
+market_diff_val = proposed_salary - market_avg
+market_diff_pct = (market_diff_val / market_avg) * 100
+print(f"\n--- Comparison with Qatar Market (2026): ---")
+print(f"• Market Average: {market_avg:,.0f} QAR")
+print(f"• Difference from Market: {market_diff_val:+, .0f} QAR ({market_diff_pct:+.1f}%)")
+
+# -----------------------------------------------
+# 3. Enhanced Visualization
+# -----------------------------------------------
+plt.figure(figsize=(12, 7))
+
+# Plot current employees with trend line
+sns.regplot(x='Experience_Years', y='Salary', data=df, 
+            scatter_kws={'s':120, 'alpha':0.6, 'color':'#2c3e50'}, 
+            line_kws={'color':'#e74c3c', 'linestyle':'--'},
+            label='Current Salary Trend')
+
+# Add proposed new hire point (highlighted in green)
+plt.scatter(exp_level, proposed_salary, color='#27ae60', s=250, 
+            label='Proposed Hire Salary', edgecolor='black', linewidth=2, zorder=5)
+
+# Enhance labels and title
+plt.title(f'Salary Structure Analysis - {new_hire_role}', fontsize=16, pad=20)
+plt.xlabel('Years of Experience', fontsize=12)
+plt.ylabel('Monthly Salary (QAR)', fontsize=12)
+plt.legend(frameon=True, facecolor='white')
+
+# Format y-axis with thousand separators
+ax = plt.gca()
+ax.get_yaxis().set_major_formatter(plt.FuncFormatter(lambda x, loc: "{:,.0f}".format(x)))
+
+plt.tight_layout()
+
+# Save high quality image
+plt.savefig('enhanced_salary_analysis.png', dpi=300)
+
+print("\n" + "="*65)
+print("✅ Report generated successfully! Chart saved as: 'enhanced_salary_analysis.png'")
+print("="*65)
+
+plt.show()
