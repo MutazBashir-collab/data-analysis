@@ -24,7 +24,7 @@ This project focuses on analyzing a year's worth of sales data to answer key bus
 
 ### 📂 Project Structure
 - `project.py`: The main Python script containing the analysis logic.
-- `SalesData/`: Folder containing the raw CSV files for each month.
+- `Sales Data/`: Folder containing the raw CSV files for each month.
 - `README.md`: Project documentation.
 
 ---
