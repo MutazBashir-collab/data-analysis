@@ -1,44 +1,21 @@
-# Enhanced Data Analyst Salary Analysis - Qatar 📊✨
+# 📊 Python Data Analysis Project
 
-An **enhanced** data analysis project for employee salaries at an engineering consulting company in Qatar, featuring advanced visualizations and comprehensive benchmarking.
+## 📝 Project Overview
+This project focuses on analyzing datasets to extract meaningful insights and trends. Using Python and its powerful data science libraries, I performed data cleaning, exploration, and visualization to answer key business questions.
 
-## 🚀 Key Features
-- ✅ **Seaborn** professional styling
-- ✅ **Internal Equity Analysis** - Compare with peers
-- ✅ **Market Benchmarking** - Against Qatar job market
-- ✅ **Enhanced Visualization** - Green highlighted point for new hire
-- ✅ **Budget Compliance Check** - Automatic validation
-- ✅ **Professional formatting** - Thousand separators on axes
+## 🛠️ Tech Stack
+- **Language:** Python 3.x
+- **Libraries:** - `Pandas`: For data manipulation and analysis.
+  - `NumPy`: For numerical operations.
+  - `Matplotlib` & `Seaborn`: For data visualization and charts.
 
-## 📊 Dataset
-- **10 employees** across different departments
-- **Variables:** Job title, years of experience, salary, department
-- **Market average:** 11,500 QAR (based on 2026 job postings)
+## 🔍 Key Features & Workflow
+1. **Data Cleaning:** Handled missing values, removed duplicates, and corrected data types.
+2. **Exploratory Data Analysis (EDA):** Performed statistical analysis to understand distributions.
+3. **Data Visualization:** Created insightful charts to represent the findings.
 
-## 📈 Analysis Components
+## 🚀 How to Run
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/MutazBashir-collab/python-Data-Analysis.git](https://github.com/MutazBashir-collab/python-Data-Analysis.git)
 
-### 1️⃣ Budget Check
-| Metric | Value |
-|--------|-------|
-| Proposed Salary | 12,500 QAR |
-| Budget Limit | 13,000 QAR |
-| Status | ✅ Within budget |
-
-### 2️⃣ Internal Equity (3 years experience)
-| Employee | Role | Current Salary | Difference |
-|----------|------|----------------|------------|
-| Noura | Digital Marketer | 8,500 QAR | +4,000 QAR (47%) |
-| Layla | Web Developer | 10,000 QAR | +2,500 QAR (25%) |
-
-### 3️⃣ Market Benchmarking
-| Metric | Value |
-|--------|-------|
-| Market Average | 11,500 QAR |
-| Proposed vs Market | +1,000 QAR (+8.7%) |
-
-## 🛠️ Technologies Used
-```python
-pandas      # Data manipulation
-matplotlib  # Basic plotting
-seaborn     # Enhanced visualizations
-numpy       # Numerical operations
